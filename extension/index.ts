@@ -1,5 +1,5 @@
-import type { ExtensionAPI } from "@mariozechner/pi-coding-agent";
-import { Type } from "@sinclair/typebox";
+import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
+import { Type } from "typebox";
 
 import {
   bootstrapMemoryProject,
@@ -135,6 +135,7 @@ export default function memberBerries(pi: ExtensionAPI) {
   });
 
   pi.on("before_agent_start", async (event, ctx) => {
+    if (!("prompt" in event)) return undefined;
     const injected = await buildInjectedMemory(ctx.cwd, event.prompt);
     if (!injected) return undefined;
 
@@ -161,7 +162,7 @@ export default function memberBerries(pi: ExtensionAPI) {
         `.pi/memory/checkpoints/`,
       ];
       showLines(pi, "member-berries bootstrap", lines);
-      ctx.ui.notify("member-berries memory scaffold ready", "success");
+      ctx.ui.notify("member-berries memory scaffold ready", "info");
     },
   });
 
@@ -225,7 +226,7 @@ export default function memberBerries(pi: ExtensionAPI) {
       await refreshCurrentTimestamp(ctx.cwd);
       ctx.ui.setStatus(WIDGET_ID, `memory: ${status.counts.checkpoints + 1} checkpoints`);
       showLines(pi, "member-berries sync", [`Checkpoint written: ${checkpoint}`]);
-      ctx.ui.notify("member-berries checkpoint created", "success");
+      ctx.ui.notify("member-berries checkpoint created", "info");
     },
   });
 
@@ -304,7 +305,7 @@ export default function memberBerries(pi: ExtensionAPI) {
       }
 
       const result = await promoteMemoryEntry(ctx.cwd, kind, payload);
-      ctx.ui.notify(result.added ? `Promoted ${kind} memory` : `${kind} memory already present`, result.added ? "success" : "info");
+      ctx.ui.notify(result.added ? `Promoted ${kind} memory` : `${kind} memory already present`, "info");
     },
   });
 
