@@ -1,5 +1,7 @@
 # Extension
 
+Requires Pi 1.7 or later on the `@earendil-works/pi-coding-agent` release line and Node.js 22.19 or later.
+
 This folder now contains a **first-pass MVP** of the Pi extension for `member-berries`.
 
 ## What is implemented
